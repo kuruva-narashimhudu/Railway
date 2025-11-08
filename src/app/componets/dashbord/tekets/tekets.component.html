@@ -1,0 +1,94 @@
+<div class="teket">
+  <h2>Tekets Bookings</h2>
+  <div>
+    <div class="search-wrap">
+  <div class="search-card">
+    <div class="fields">
+      <div class="field from">
+        <div class="icon" aria-hidden="true">
+          <!-- small train icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="13" rx="2"></rect>
+            <path d="M7 21v-3"></path>
+            <path d="M17 21v-3"></path>
+            <path d="M8 7h8"></path>
+          </svg>
+        </div>
+        <input type="text" formControlName="from" placeholder="From" />
+      </div>
+
+      <div class="field to">
+        <div class="icon" aria-hidden="true">
+          <!-- same icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="13" rx="2"></rect>
+            <path d="M7 21v-3"></path>
+            <path d="M17 21v-3"></path>
+            <path d="M8 7h8"></path>
+          </svg>
+        </div>
+        <input  type="text" formControlName="to" placeholder="To" />
+      </div>
+    </div>
+
+    <div class="middle">
+      <div class="date-block">
+        <div class="date-label">
+          <div class="date-icon" aria-hidden="true">
+            <!-- calendar icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <path d="M16 2v4"></path>
+              <path d="M8 2v4"></path>
+              <path d="M3 10h18"></path>
+            </svg>
+          </div>
+          <div class="date-text">
+            <input type="date" placeholder="sarch for date">
+            <div class="date-value">{{ formattedDate }}</div>
+          </div>
+        </div>
+
+        <div class="quick-buttons">
+          <button type="button" class="pill" [class.active]="quick === 'tomorrow'" (click)="setQuick('tomorrow')">Tomorrow</button>
+          <button type="button" class="pill" [class.active]="quick === 'dayafter'" (click)="setQuick('dayafter')">Day After</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="cancel-block">
+        <div class="shield" aria-hidden="true">
+          <!-- shield icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 9.8-7 10-3.5-.2-7-5-7-10V6l7-4z"></path>
+            <path d="M9.5 12l1.5 2 3-4"></path>
+          </svg>
+        </div>
+        <div class="cancel-text">
+          <div class="title">Free Cancellation</div>
+          <div class="subtitle">Instant full fare refund</div>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [checked]="freeCancel" (change)="toggleCancel($event)"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-button-wrap">
+    <button class="search-btn" (click)="search()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="6"></circle>
+        <path d="M21 21l-4.35-4.35"></path>
+      </svg>
+      <span>Search Trains</span>
+    </button>
+  </div>
+</div>
+
+  </div>
+  
+</div>
